@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunchbytes - Sweets & Savory | Homemade Indian Catering & Daily Meals</title>
+  <meta name="description" content="Enjoy fresh, authentic, and hygienic homemade Indian meals, traditional curries, crispy snacks like chekalu and murukulu, and chicken, tomato, or mango pickles from Lunchbytes.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Ionicons for beautiful, lightweight SVG icons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header & Navigation Bar -->
+  <header id="header">
+    <div class="container header-container">
+      <a href="#home" class="logo" onclick="navigateTo('home')">
+        <div class="logo-icon flex-center">L</div>
+        <div>
+          <span class="logo-text">Lunchbytes</span>
+          <span class="logo-subtitle">Sweets & Savory</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active" onclick="navigateTo('home')">Home</a></li>
+          <li><a href="#menu" class="nav-link" onclick="navigateTo('menu')">Daily Menu</a></li>
+          <li><a href="#snacks" class="nav-link" onclick="navigateTo('snacks')">Snacks</a></li>
+          <li><a href="#pickles" class="nav-link" onclick="navigateTo('pickles')">Pickles</a></li>
+          <li><a href="#catering" class="nav-link" onclick="navigateTo('catering')">Catering</a></li>
+          <li><a href="#about" class="nav-link" onclick="navigateTo('about')">About Us</a></li>
+          <li><a href="#testimonials" class="nav-link" onclick="navigateTo('testimonials')">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link" onclick="navigateTo('contact')">Contact</a></li>
+          <li><a href="#faq" class="nav-link" onclick="navigateTo('faq')">FAQ</a></li>
+          <li><a href="#admin" class="nav-link" onclick="navigateTo('admin')">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="cart-toggle flex-center" id="cart-toggle-btn" aria-label="Open cart">
+          <ion-icon name="basket-outline" style="font-size: 22px;"></ion-icon>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="btn btn-primary btn-nav-order" onclick="navigateTo('menu')">Order Now</button>
+        <button class="hamburger flex-center" id="hamburger-menu" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Wrapper -->
+  <main>
+    
+    <!-- ================= HOME VIEW ================= -->
+    <section id="home-view" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-tagline">100% Homemade & Fresh</span>
+            <h1>Fresh Homemade Food, <span>Just Like Home</span></h1>
+            <p class="hero-description">Experience the warmth of authentic, healthy Indian meals prepared daily with handpicked ingredients. No preservatives, no artificial colors—just pure homestyle love.</p>
+            <div class="hero-btns">
+              <button class="btn btn-primary" onclick="navigateTo('menu')">View Today's Menu</button>
+              <button class="btn btn-outline" onclick="navigateTo('catering')">Catering Enquiry</button>
+            </div>
+          </div>
+          <div class="hero-image-container">
+            <div class="hero-image-bg"></div>
+            <img src="images/hero_indian_feast.jpg" alt="Authentic Homemade Indian Meals spread" class="hero-image">
+            <div class="floating-badge">
+              <div class="floating-badge-number">100%</div>
+              <div class="floating-badge-text">Hygiene &<br>Quality Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us Section -->
+      <div class="section-padding" style="background-color: var(--bg-white);">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Our Promise</span>
+            <h2>Why Choose Lunchbytes?</h2>
+            <p>We pride ourselves on offering healthy meals that satisfy your cravings and nurture your body, cooked carefully in a home kitchen.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><ion-icon name="leaf-outline"></ion-icon></div>
+              <h3>100% Fresh & Healthy</h3>
+              <p>Made daily using local organic vegetables and standard high-quality cold-pressed oils.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+              <h3>Strictly Hygienic</h3>
+              <p>Prepared in a clean homestyle environment following rigid sanitization standards.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><ion-icon name="restaurant-outline"></ion-icon></div>
+              <h3>Authentic Recipes</h3>
+              <p>Traditional family recipes handed down across generations for genuine flavor.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><ion-icon name="wallet-outline"></ion-icon></div>
+              <h3>Very Affordable</h3>
+              <p>Wholesome daily nutrition that fits comfortably within your household budget.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Daily Meals Preview -->
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Today's Specials</span>
+            <h2>Featured Homemade Dishes</h2>
+            <p>A quick peek into what is cooking fresh in our kitchen today. Hand-crafted, spice-balanced, and nutritious.</p>
+          </div>
+          <div class="home-specials-grid" id="home-specials-list">
+            <!-- Populated via Javascript -->
+          </div>
+          <div class="text-center" style="margin-top: 48px;">
+            <button class="btn btn-secondary" onclick="navigateTo('menu')">Explore Full Calendar Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="section-padding" style="background-color: var(--primary-green-light);">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Ordering Guide</span>
+            <h2>How It Works</h2>
+            <p>Our ordering process is simple, quick, and designed for your convenience.</p>
+          </div>
+          <div class="how-it-works-grid">
+            <div class="how-step">
+              <div class="how-icon-wrap">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <div class="step-num">1</div>
+              </div>
+              <h3>Browse Calendar</h3>
+              <p>Select any date from our interactive calendar to view today's or future menus.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-icon-wrap">
+                <ion-icon name="cart-outline"></ion-icon>
+                <div class="step-num">2</div>
+              </div>
+              <h3>Select Items</h3>
+              <p>Add fresh daily meals, regional snacks, or traditional pickles to your basket.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-icon-wrap">
+                <ion-icon name="card-outline"></ion-icon>
+                <div class="step-num">3</div>
+              </div>
+              <h3>Place Order</h3>
+              <p>Complete checkout with safe online payment portals or cash-on-delivery options.</p>
+            </div>
+            <div class="how-step">
+              <div class="how-icon-wrap">
+                <ion-icon name="bicycle-outline"></ion-icon>
+                <div class="step-num">4</div>
+              </div>
+              <h3>Fast Pickup/Delivery</h3>
+              <p>Enjoy steaming hot food delivered straight to your home or office, or opt for convenient pickup.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Highlight -->
+      <div class="section-padding" style="background-color: var(--bg-white);">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Loved By Locals</span>
+            <h2>Kitchen Diaries & Reviews</h2>
+            <p>Read honest reviews from regular families, event organizers, and office workers who order from us daily.</p>
+          </div>
+          <div class="testimonials-grid" id="home-testimonials-list">
+            <!-- Populated via Javascript -->
+          </div>
+          <div class="text-center" style="margin-top: 48px;">
+            <button class="btn btn-outline" onclick="navigateTo('testimonials')">Read More Reviews</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DAILY MENU VIEW ================= -->
+    <section id="menu-view" class="page-view">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Our Daily Kitchen Scheduler</span>
+            <h2>Daily Fresh Menu</h2>
+            <p>Select a date to customize your orders. We cook standard menus fresh every day. Pre-orders are open for the next 7 days.</p>
+          </div>
+
+          <!-- Dynamic Calendar Slider -->
+          <div class="menu-calendar-wrapper">
+            <div class="calendar-header">
+              <span class="calendar-title" id="calendar-title-label">July 2026</span>
+              <span class="day-name" style="color: var(--accent-orange); font-weight: 700;">★ PRE-ORDERS OPEN</span>
+            </div>
+            <div class="calendar-slider" id="calendar-days-slider">
+              <!-- Dynamically Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Menu Meal Category Filter Tabs -->
+          <div class="menu-filter-tabs" id="menu-filters-bar">
+            <button class="filter-tab-btn active" data-filter="all">All Items</button>
+            <button class="filter-tab-btn" data-filter="breakfast">Breakfast</button>
+            <button class="filter-tab-btn" data-filter="lunch">Lunch</button>
+            <button class="filter-tab-btn" data-filter="dinner">Dinner</button>
+            <button class="filter-tab-btn" data-filter="curries">Curries</button>
+            <button class="filter-tab-btn" data-filter="specials">Specials</button>
+          </div>
+
+          <!-- Menu Items List -->
+          <div class="menu-items-grid" id="menu-items-list">
+            <!-- Populated via Javascript based on selected date and filter -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SNACKS VIEW ================= -->
+    <section id="snacks-view" class="page-view">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Crispy & Savory</span>
+            <h2>Homemade Tea-time Snacks</h2>
+            <p>Traditional snacks prepared in small batches, perfect for evening tea, get-togethers, or kid boxes.</p>
+          </div>
+          <div class="menu-items-grid" id="snacks-items-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PICKLES VIEW ================= -->
+    <section id="pickles-view" class="page-view">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Traditional Preserves</span>
+            <h2>Handmade Aged Pickles</h2>
+            <p>Our pickles are prepared without vinegar, using traditional sun-drying methods and local spices in cold-pressed mustard oil.</p>
+          </div>
+          <div class="menu-items-grid" id="pickles-items-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATERING VIEW ================= -->
+    <section id="catering-view" class="page-view">
+      <div class="container section-padding">
+        <div class="catering-hero">
+          <h1>Catering Services</h1>
+          <p>Delivering warmth and authenticity to your special events, family reunions, and office gatherings.</p>
+        </div>
+
+        <div class="catering-options-grid">
+          <div class="catering-option-card">
+            <div class="catering-option-icon">🏡</div>
+            <h3>Family Gatherings</h3>
+            <p>Customized thalis, large-portion curries, and breads for home parties, birthday bashes, and rituals.</p>
+          </div>
+          <div class="catering-option-card">
+            <div class="catering-option-icon">🏢</div>
+            <h3>Office Lunches</h3>
+            <p>Weekly or monthly meal plans with hot, balanced thalis in hygienic containers, delivered directly to office desks.</p>
+          </div>
+          <div class="catering-option-card">
+            <div class="catering-option-icon">🎉</div>
+            <h3>Special Events</h3>
+            <p>Complete catering spreads with starters, mains, traditional Indian desserts, and customized beverage set-ups.</p>
+          </div>
+        </div>
+
+        <!-- Catering Inquiry Form -->
+        <div class="catering-form-section">
+          <h2 class="text-center" style="margin-bottom: 32px; font-size: 32px;">Submit catering Inquiry</h2>
+          <form id="catering-inquiry-form" onsubmit="handleCateringSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cat-name">Full Name *</label>
+                <input type="text" id="cat-name" class="form-control" placeholder="E.g. Sowmya Patel" required>
+              </div>
+              <div class="form-group">
+                <label for="cat-phone">Phone Number *</label>
+                <input type="tel" id="cat-phone" class="form-control" placeholder="E.g. +91 98765 43210" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cat-email">Email Address</label>
+                <input type="email" id="cat-email" class="form-control" placeholder="name@example.com">
+              </div>
+              <div class="form-group">
+                <label for="cat-event-date">Event Date *</label>
+                <input type="date" id="cat-event-date" class="form-control" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cat-guests">Estimated Guests *</label>
+                <input type="number" id="cat-guests" class="form-control" min="10" max="500" placeholder="Min. 10 guests" required>
+              </div>
+              <div class="form-group">
+                <label for="cat-type">Event Type *</label>
+                <select id="cat-type" class="form-control" required>
+                  <option value="" disabled selected>Select event type</option>
+                  <option value="family">Family Celebration</option>
+                  <option value="corporate">Office / Corporate Meeting</option>
+                  <option value="party">Birthday or House Party</option>
+                  <option value="religious">Festival / Religious Pooja</option>
+                  <option value="other">Other Event</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cat-requirements">Menu Preferences & Special Instructions</label>
+              <textarea id="cat-requirements" class="form-control" rows="4" placeholder="Let us know if you need full vegetarian, specific regional cuisines (South Indian, Gujarati, North Indian), spice choices, or allergen settings..."></textarea>
+            </div>
+            <div class="text-center" style="margin-top: 24px;">
+              <button type="submit" class="btn btn-primary btn-lg" style="padding: 14px 40px;">Send Inquiry Details</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US VIEW ================= -->
+    <section id="about-view" class="page-view">
+      <div class="container section-padding">
+        <div class="about-grid">
+          <div>
+            <img src="images/featured_curry.jpg" alt="Preparing authentic Indian curry" style="width: 100%; border-radius: 24px; box-shadow: var(--shadow-lg);">
+          </div>
+          <div class="about-content">
+            <span class="section-tag">Our Culinary Journey</span>
+            <h2>Made with Love, Served with Care</h2>
+            <p class="about-highlight">Lunchbytes started in a cozy home flat with a single simple vision: serving people clean, pure, nourishing meals, hand-made sweets, and crispy savories that feel just like home.</p>
+            <p>Every single spice combination we use is dry-roasted and stone-ground by hand. We steer completely clear of industrial food enhancers, commercial thickeners, and color agents.</p>
+            <p>Whether you are a busy corporate worker craving home-cooked comfort, a family needing healthy dinner boxes, or an organizer managing food setup, we cook and pack with clean standards, strictly replicating a grandmother's kitchen environment.</p>
+            
+            <div class="about-stats">
+              <div class="stat-item">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label">Daily Meals Cooked</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">120+</div>
+                <div class="stat-label">Traditional Recipes</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Hygienic Standards</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">4.9 ★</div>
+                <div class="stat-label">Average Guest Rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS VIEW ================= -->
+    <section id="testimonials-view" class="page-view">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Reviews Hub</span>
+            <h2>What Our Customers Say</h2>
+            <p>We believe food forms the heart of a home. Here is what families and professionals think about our service.</p>
+          </div>
+          <div class="testimonials-grid" id="full-testimonials-list">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT VIEW ================= -->
+    <section id="contact-view" class="page-view">
+      <div class="container section-padding">
+        <div class="contact-grid">
+          <!-- Information Card -->
+          <div class="contact-info-card">
+            <h2>Get In Touch</h2>
+            <p>Have questions about delivery fees, pre-order timeframes, or ingredients? Reach out directly, we are always excited to chat.</p>
+            
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <ion-icon name="call" class="contact-detail-icon"></ion-icon>
+                <div class="contact-detail-content">
+                  <h4>Phone Call</h4>
+                  <p>+91 98765 43210</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <ion-icon name="mail" class="contact-detail-icon"></ion-icon>
+                <div class="contact-detail-content">
+                  <h4>Email</h4>
+                  <p>order@lunchbytes.com</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <ion-icon name="time" class="contact-detail-icon"></ion-icon>
+                <div class="contact-detail-content">
+                  <h4>Business Hours</h4>
+                  <p>Monday - Sunday: 7:00 AM - 10:00 PM</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <ion-icon name="pin" class="contact-detail-icon"></ion-icon>
+                <div class="contact-detail-content">
+                  <h4>Delivery Service Areas</h4>
+                  <p>Within 8 kms radius (Indiranagar, Koramangala, HSR Layout, Domlur)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp API Quick Link -->
+            <a href="https://wa.me/919876543210?text=Hello%20Lunchbytes,%20I'd%20like%20to%20inquire%20about%20your%20meals%20and%20snacks!" target="_blank" class="btn whatsapp-btn flex-center">
+              <ion-icon name="logo-whatsapp" style="font-size: 20px;"></ion-icon>
+              Chat on WhatsApp
+            </a>
+
+            <!-- Map Placeholder -->
+            <div class="map-placeholder">
+              <div class="map-overlay">
+                <ion-icon name="map" style="font-size: 32px; color: var(--primary-green); margin-bottom: 8px;"></ion-icon>
+                <p style="font-size: 13px; font-weight: 600; color: var(--text-dark);">Lunchbytes Sweets & Savory, Indiranagar</p>
+                <span style="font-size: 11px; color: var(--text-muted);">Bengaluru, Karnataka 560038</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Card -->
+          <div class="contact-form-card">
+            <h3 style="font-size: 28px; margin-bottom: 24px;">Send A Message</h3>
+            <form id="contact-message-form" onsubmit="handleContactSubmit(event)">
+              <div class="form-group">
+                <label for="con-name">Full Name *</label>
+                <input type="text" id="con-name" class="form-control" placeholder="E.g. Sowmya Patel" required>
+              </div>
+              <div class="form-group">
+                <label for="con-email">Email Address *</label>
+                <input type="email" id="con-email" class="form-control" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="con-phone">Phone Number</label>
+                <input type="tel" id="con-phone" class="form-control" placeholder="E.g. +91 98765 43210">
+              </div>
+              <div class="form-group">
+                <label for="con-message">Message *</label>
+                <textarea id="con-message" class="form-control" rows="5" placeholder="Write down your question, requests, or general menu inquiries here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ VIEW ================= -->
+    <section id="faq-view" class="page-view">
+      <div class="section-padding">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Clear Answers</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about our daily meals, pre-order timelines, allergen details, and pickup options.</p>
+          </div>
+          
+          <div class="faq-accordion" id="faq-accordion-list">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN/UPLOAD MENU VIEW ================= -->
+    <section id="admin-view" class="page-view">
+      <div class="container section-padding">
+        <div class="section-header text-center">
+          <span class="section-tag">Merchant Portal</span>
+          <h2>Upload & Manage Everyday Menus</h2>
+          <p>Easily customize daily thalis, breakfast options, or curries. You can upload a list of dishes, download your current configuration template, or add dishes individually.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px;">
+          <!-- Left: Upload/Template Portal -->
+          <div class="contact-form-card">
+            <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-green);">Upload Menu File</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Upload a menu JSON file containing lists of daily dishes. The file will merge directly with our everyday calendar database.</p>
+            
+            <div class="form-group" style="border: 2px dashed var(--border-light); padding: 32px; border-radius: 16px; text-align: center; background-color: var(--bg-cream); margin-bottom: 24px;">
+              <ion-icon name="cloud-upload-outline" style="font-size: 48px; color: var(--primary-green); margin-bottom: 12px;"></ion-icon>
+              <label for="menu-upload-input" style="cursor: pointer; display: block; font-weight: 600; color: var(--accent-orange); margin-bottom: 8px;">Click to Select JSON File</label>
+              <input type="file" id="menu-upload-input" accept=".json" style="display: none;" onchange="handleMenuFileUpload(event)">
+              <span id="upload-file-name" style="font-size: 13px; color: var(--text-muted);">No file chosen</span>
+            </div>
+
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="triggerFileUpload()" style="padding: 12px 24px;">Select & Upload File</button>
+              <button class="btn btn-outline" onclick="downloadMenuTemplate()">Download Menu Template</button>
+            </div>
+            
+            <div style="margin-top: 24px; background-color: var(--primary-green-light); padding: 16px; border-radius: 12px; font-size: 12px;">
+              <span style="font-weight: 700; color: var(--primary-green); display: block; margin-bottom: 4px;">💡 JSON Template Guide:</span>
+              <p style="margin: 0; color: var(--text-dark); font-family: monospace;">
+                {<br>
+                &nbsp;&nbsp;"daily": [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"id": "custom1",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "Special Butter Khichdi Thali",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"description": "Spiced rice and lentil thali with roasted papad",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"price": 140,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"spice": 2,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"isVeg": true,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"allergens": ["Dairy"],<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"category": "lunch",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"image": "images/hero_indian_feast.jpg"<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;]<br>
+                }
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Individual Manual Form -->
+          <div class="contact-form-card">
+            <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-green);">Add Single Dish Manually</h3>
+            <form id="admin-manual-dish-form" onsubmit="handleManualDishSubmit(event)">
+              <div class="form-group">
+                <label for="adm-name">Dish Name *</label>
+                <input type="text" id="adm-name" class="form-control" placeholder="E.g. Palak Paneer Special" required>
+              </div>
+              <div class="form-group">
+                <label for="adm-desc">Description *</label>
+                <input type="text" id="adm-desc" class="form-control" placeholder="E.g. Fresh spinach puree with soft paneer cubes" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="adm-price">Price (₹) *</label>
+                  <input type="number" id="adm-price" class="form-control" min="1" placeholder="E.g. 160" required>
+                </div>
+                <div class="form-group">
+                  <label for="adm-category">Meal Category *</label>
+                  <select id="adm-category" class="form-control" required>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="curries">Curries</option>
+                    <option value="specials">Specials</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="adm-spice">Spice Level *</label>
+                  <select id="adm-spice" class="form-control" required>
+                    <option value="1">1 Star (Mild)</option>
+                    <option value="2" selected>2 Stars (Medium)</option>
+                    <option value="3">3 Stars (Spicy)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="adm-veg">Type *</label>
+                  <select id="adm-veg" class="form-control" required>
+                    <option value="veg">Vegetarian</option>
+                    <option value="nonveg">Non-Vegetarian</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="adm-allergens">Allergens (comma separated)</label>
+                <input type="text" id="adm-allergens" class="form-control" placeholder="E.g. Dairy, Gluten">
+              </div>
+              <div class="form-group">
+                <label for="adm-date">Assign to Calendar Date *</label>
+                <input type="date" id="adm-date" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 12px; font-weight: 600;">Add Dish to Calendar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Lunchbytes</h3>
+          <p>Delivering fresh homestyle meals, traditional sweets, and crispy savories directly to families, office grids, and event halls.</p>
+          <div class="social-links">
+            <a href="https://facebook.com" target="_blank" class="social-link flex-center" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+            <a href="https://instagram.com" target="_blank" class="social-link flex-center" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+            <a href="https://twitter.com" target="_blank" class="social-link flex-center" aria-label="Twitter"><ion-icon name="logo-twitter"></ion-icon></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#menu" onclick="navigateTo('menu')">Daily Menu</a></li>
+            <li><a href="#snacks" onclick="navigateTo('snacks')">Tea-time Snacks</a></li>
+            <li><a href="#pickles" onclick="navigateTo('pickles')">Handmade Pickles</a></li>
+            <li><a href="#catering" onclick="navigateTo('catering')">Catering Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Our Kitchen</h4>
+          <ul class="footer-links">
+            <li><a href="#about" onclick="navigateTo('about')">About Us</a></li>
+            <li><a href="#testimonials" onclick="navigateTo('testimonials')">Reviews</a></li>
+            <li><a href="#contact" onclick="navigateTo('contact')">Get in Touch</a></li>
+            <li><a href="#faq" onclick="navigateTo('faq')">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Service Details</h4>
+          <ul class="footer-links">
+            <li style="color: rgba(253, 251, 247, 0.6); font-size: 14px;"><strong>Hours:</strong> Mon - Sun, 7:00 AM - 10:00 PM</li>
+            <li style="color: rgba(253, 251, 247, 0.6); font-size: 14px;"><strong>Pre-order cutoffs:</strong> Lunch order by 9 AM; Dinner order by 4 PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lunchbytes Sweets & Savory. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#" onclick="showTermsModal('privacy')">Privacy Policy</a>
+          <a href="#" onclick="showTermsModal('terms')">Terms & Conditions</a>
+          <a href="#" onclick="showTermsModal('refund')">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE CART SIDEBAR DRAWER ================= -->
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Food Basket</h3>
+      <button class="cart-close-btn flex-center" id="cart-close-btn" aria-label="Close cart">
+        <ion-icon name="close"></ion-icon>
+      </button>
+    </div>
+    
+    <!-- Cart Items list container -->
+    <div class="cart-items-list" id="cart-items-container">
+      <!-- Populated via Javascript -->
+    </div>
+
+    <!-- Cart Footer with totals and action -->
+    <div class="cart-summary" id="cart-summary-block">
+      <div class="summary-row">
+        <span>Basket Subtotal</span>
+        <span id="cart-subtotal">₹0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <span id="cart-delivery">₹30.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>Estimated Total</span>
+        <span id="cart-total">₹0.00</span>
+      </div>
+      <button class="btn btn-secondary cart-checkout-btn" id="cart-checkout-action-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ================= PRODUCT DETAILS MODAL ================= -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn flex-center" onclick="closeProductModal()">
+        <ion-icon name="close"></ion-icon>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-image-container">
+          <img src="" alt="" class="modal-image" id="modal-item-image">
+        </div>
+        <div class="modal-content">
+          <div class="modal-badges" id="modal-item-badges">
+            <!-- Badges populated via JS -->
+          </div>
+          <h3 class="modal-title" id="modal-item-title">Dish Title</h3>
+          <span class="modal-price" id="modal-item-price">₹0.00</span>
+          
+          <div class="modal-divider"></div>
+          
+          <p class="modal-desc" id="modal-item-description">Product descriptions go here.</p>
+          
+          <div class="detail-row">
+            <span class="detail-label">Spice Level:</span>
+            <span class="detail-value" id="modal-item-spice">Medium</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Allergens:</span>
+            <span class="detail-value" id="modal-item-allergens">None</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Availability:</span>
+            <span class="detail-value" id="modal-item-availability" style="font-weight: 600; color: #2E7D32;">Freshly Made to Order</span>
+          </div>
+
+          <div class="modal-divider"></div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+            <div>
+              <span style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 4px;">Select Quantity</span>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="adjustModalQty(-1)" aria-label="Decrease quantity">-</button>
+                <span class="qty-val" id="modal-qty-counter">1</span>
+                <button class="qty-btn" onclick="adjustModalQty(1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary" id="modal-add-to-cart-btn">Add to Basket</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECURE CHECKOUT WIZARD MODAL ================= -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-card checkout-modal">
+      <button class="modal-close-btn flex-center" onclick="closeCheckoutModal()">
+        <ion-icon name="close"></ion-icon>
+      </button>
+      
+      <!-- Wizard Steps Header -->
+      <div class="checkout-wizard-header">
+        <h3 style="font-size: 22px; color: var(--primary-green);">Secure Checkout</h3>
+        <div class="checkout-steps">
+          <div class="step-node active" id="step-node-1">1</div>
+          <div class="step-node" id="step-node-2">2</div>
+          <div class="step-node" id="step-node-3">3</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 8px;">
+          <span>DELIVERY & INFO</span>
+          <span>PAYMENT OPTION</span>
+          <span>ORDER COMPLETED</span>
+        </div>
+      </div>
+
+      <!-- Checkout Forms Container -->
+      <div class="checkout-form-container">
+        
+        <!-- STEP 1: Delivery Details & Date Scheduling -->
+        <div class="checkout-step-panel active" id="checkout-panel-1">
+          <h4 style="font-size: 18px; margin-bottom: 20px;">1. Delivery / Pickup Details</h4>
+          <form id="checkout-details-form" onsubmit="progressCheckoutStep1(event)">
+            
+            <div class="form-group">
+              <label>Delivery Method *</label>
+              <div class="form-row">
+                <label class="radio-box" style="margin-bottom: 0;">
+                  <input type="radio" name="checkout-method" value="delivery" checked onclick="toggleCheckoutMethod('delivery')">
+                  <div>
+                    <span class="radio-box-title">Home Delivery</span>
+                    <span class="radio-box-desc" style="display: block;">Delivered hot to your door (+ ₹30 fee)</span>
+                  </div>
+                </label>
+                <label class="radio-box" style="margin-bottom: 0;">
+                  <input type="radio" name="checkout-method" value="pickup" onclick="toggleCheckoutMethod('pickup')">
+                  <div>
+                    <span class="radio-box-title">Self Pickup</span>
+                    <span class="radio-box-desc" style="display: block;">Collect free from Indiranagar Kitchen</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="chk-name">Full Name *</label>
+                <input type="text" id="chk-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="chk-phone">Phone Number *</label>
+                <input type="tel" id="chk-phone" class="form-control" placeholder="10-digit number" required>
+              </div>
+            </div>
+
+            <div class="form-group" id="checkout-delivery-address-group">
+              <label for="chk-address">Complete Address *</label>
+              <input type="text" id="chk-address" class="form-control" placeholder="Apartment, Street name, Locality" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="chk-date">Scheduled Delivery Date *</label>
+                <input type="date" id="chk-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="chk-time">Preferred Slot *</label>
+                <select id="chk-time" class="form-control" required>
+                  <option value="" disabled selected>Select time slot</option>
+                  <option value="breakfast">Breakfast (8:00 AM - 9:30 AM)</option>
+                  <option value="lunch">Lunch (12:30 PM - 2:00 PM)</option>
+                  <option value="dinner">Dinner (7:30 PM - 9:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 24px;">
+              <button type="submit" class="btn btn-secondary">Proceed to Payment</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: Secure Payment Integration simulation -->
+        <div class="checkout-step-panel" id="checkout-panel-2">
+          <h4 style="font-size: 18px; margin-bottom: 20px;">2. Payment Method</h4>
+          <form id="checkout-payment-form" onsubmit="progressCheckoutStep2(event)">
+            
+            <div class="form-group">
+              <label>Select Secure Payment Option *</label>
+              <div class="radio-group">
+                
+                <label class="radio-box">
+                  <input type="radio" name="checkout-payment" value="upi" checked onclick="togglePaymentFields('upi')">
+                  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div>
+                      <span class="radio-box-title">UPI (GPay / PhonePe / Paytm)</span>
+                      <span class="radio-box-desc" style="display: block;">Instant online settlement</span>
+                    </div>
+                    <span style="font-weight: 700; color: var(--accent-orange);">UPI</span>
+                  </div>
+                </label>
+
+                <div class="form-group" id="payment-upi-details" style="padding-left: 36px; margin-top: -8px;">
+                  <label for="chk-upi-id">Enter UPI ID *</label>
+                  <input type="text" id="chk-upi-id" class="form-control" placeholder="username@upi" required>
+                </div>
+
+                <label class="radio-box">
+                  <input type="radio" name="checkout-payment" value="card" onclick="togglePaymentFields('card')">
+                  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div>
+                      <span class="radio-box-title">Credit / Debit Card</span>
+                      <span class="radio-box-desc" style="display: block;">Visa, Mastercard, RuPay</span>
+                    </div>
+                    <span style="font-size: 18px;"><ion-icon name="card-outline"></ion-icon></span>
+                  </div>
+                </label>
+
+                <div id="payment-card-details" style="display: none; padding-left: 36px; margin-top: -8px;">
+                  <div class="form-group">
+                    <label for="chk-card-num">Card Number *</label>
+                    <input type="text" id="chk-card-num" class="form-control" placeholder="16-digit card number" pattern="\d{16}">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="chk-card-expiry">Expiry Date *</label>
+                      <input type="text" id="chk-card-expiry" class="form-control" placeholder="MM/YY" pattern="\d{2}/\d{2}">
+                    </div>
+                    <div class="form-group">
+                      <label for="chk-card-cvv">CVV *</label>
+                      <input type="password" id="chk-card-cvv" class="form-control" placeholder="3 digits" pattern="\d{3}">
+                    </div>
+                  </div>
+                </div>
+
+                <label class="radio-box">
+                  <input type="radio" name="checkout-payment" value="cod" onclick="togglePaymentFields('cod')">
+                  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div>
+                      <span class="radio-box-title" id="payment-cod-title">Cash on Delivery (COD)</span>
+                      <span class="radio-box-desc" style="display: block;">Pay cash or scan QR at delivery/pickup time</span>
+                    </div>
+                    <span style="font-size: 18px;"><ion-icon name="cash-outline"></ion-icon></span>
+                  </div>
+                </label>
+
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 32px;">
+              <button type="button" class="btn btn-outline" onclick="goBackCheckoutStep(1)">Back</button>
+              <button type="submit" class="btn btn-secondary">Submit Secured Order</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 3: Order Completed Receipt and Delivery Timer -->
+        <div class="checkout-step-panel" id="checkout-panel-3">
+          <div class="receipt-box">
+            <div class="receipt-header">
+              <div class="receipt-check">🎉</div>
+              <h3 class="receipt-title">Order Confirmed!</h3>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Thank you for ordering homemade food and snacks from Lunchbytes.</p>
+            </div>
+            
+            <div id="receipt-details">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-bottom: 24px;">
+            <div style="background-color: var(--accent-orange-light); padding: 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;">
+              <ion-icon name="time-outline" style="font-size: 20px; color: var(--accent-orange);"></ion-icon>
+              <span id="estimated-time-label" style="font-size: 14px; font-weight: 700; color: var(--accent-orange-hover);">Estimated Delivery Time: 45 Mins</span>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button class="btn btn-primary" onclick="closeCheckoutModalAndReset()">Back to Home</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEGAL/TERMS MODAL ================= -->
+  <div class="modal-overlay" id="legal-modal-overlay">
+    <div class="modal-card" style="max-width: 600px;">
+      <button class="modal-close-btn flex-center" onclick="closeLegalModal()">
+        <ion-icon name="close"></ion-icon>
+      </button>
+      <div style="padding: 32px; overflow-y: auto; max-height: 80vh;" id="legal-modal-content">
+        <!-- Dynamically Populated -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
